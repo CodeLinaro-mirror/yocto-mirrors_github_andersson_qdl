@@ -1085,6 +1085,15 @@ static bool qdl_is_disk_image_opt(const char *arg, bool *has_value)
 	return false;
 }
 
+#ifdef __MINGW32__
+/*
+ * Command Prompt and PowerShell pass wildcards through unexpanded, and
+ * mingw-w64 leaves command line globbing off unless the program asks for
+ * it. Turn it on, so "rawprogram*.xml" works as it does in a Unix shell.
+ */
+int _dowildcard = -1;
+#endif
+
 int main(int argc, char **argv)
 {
 	bool disk_image = false;
