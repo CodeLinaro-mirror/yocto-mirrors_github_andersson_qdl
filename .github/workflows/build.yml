@@ -247,6 +247,25 @@ jobs:
 
           Copy-Item "./build/qdl.exe" $DistDir
 
+      # The MSYS2 shell expands wildcards itself, so the test suite cannot
+      # tell whether qdl.exe does. Run the packaged binary from the native
+      # Windows shells, which pass the patterns through as-is.
+      - name: Generate flat build
+        run: sh tests/data/generate_flat_build.sh build/flat-build
+        shell: msys2 {0}
+
+      - name: Dry-run with wildcards (PowerShell)
+        shell: pwsh
+        working-directory: build/flat-build
+        run: |
+          ..\..\dist\qdl.exe --dry-run prog_firehose_ddr.elf rawprogram*.xml patch*.xml
+
+      - name: Dry-run with wildcards (Command Prompt)
+        shell: cmd
+        working-directory: build/flat-build
+        run: |
+          ..\..\dist\qdl.exe --dry-run prog_firehose_ddr.elf rawprogram*.xml patch*.xml
+
       - name: Upload artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
