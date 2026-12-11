@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 """Render a LAVA job definition from this directory and print it.
 
 Usage:
