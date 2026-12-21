@@ -118,6 +118,37 @@ jobs:
         run: meson compile manpages -C build
 
 
+  build-alpine:
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # JavaScript actions don't run in Alpine job containers on arm64
+      # runners, so build in a plain docker run on the host instead.
+      - name: Build and test with musl
+        run: |
+          docker run --rm -v "$PWD:/qdl" -w /qdl alpine:3.25 sh -euxc '
+            apk add --no-cache build-base meson pkgconf bash git zip help2man \
+              cmocka-dev libxml2-dev libusb-dev libzip-dev
+            git config --global --add safe.directory /qdl
+            meson setup /tmp/build -Dtests=enabled
+            meson compile -C /tmp/build
+            meson test -C /tmp/build --print-errorlogs
+            meson compile manpages -C /tmp/build
+          '
+
   build-mac:
     strategy:
       fail-fast: false
