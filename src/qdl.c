@@ -288,13 +288,13 @@ static int qdl_reset_run(struct qdl_device *qdl)
  * on the USB bus can be kickstarted directly.
  */
 static int ks_read(struct qdl_device *qdl, void *buf, size_t len,
-		   unsigned int timeout __unused)
+		   unsigned int timeout __maybe_unused)
 {
 	return read(qdl->fd, buf, len);
 }
 
 static int ks_write(struct qdl_device *qdl, const void *buf, size_t len,
-		    unsigned int timeout __unused)
+		    unsigned int timeout __maybe_unused)
 {
 	return write(qdl->fd, buf, len);
 }

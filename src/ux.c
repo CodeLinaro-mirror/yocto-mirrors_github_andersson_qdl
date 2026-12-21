@@ -417,7 +417,7 @@ static void ux_clear_line(void)
  * through ux_err() so the file:line context is preserved while keeping output
  * consistent with the rest of the tool.
  */
-static void ux_xml_error_handler(void *ctx __unused, ux_xml_error_ptr error)
+static void ux_xml_error_handler(void *ctx __maybe_unused, ux_xml_error_ptr error)
 {
 	const char *level;
 

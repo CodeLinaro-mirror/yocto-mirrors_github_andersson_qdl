@@ -492,7 +492,7 @@ static void sim_vip_check_chunk(struct qdl_device_sim *qdl_sim,
 	qdl_sim->vip_hash_idx++;
 }
 
-static int sim_open(struct qdl_device *qdl, const char *serial __unused)
+static int sim_open(struct qdl_device *qdl, const char *serial __maybe_unused)
 {
 	struct qdl_device_sim *qdl_sim = container_of(qdl, struct qdl_device_sim, base);
 
@@ -504,7 +504,7 @@ static int sim_open(struct qdl_device *qdl, const char *serial __unused)
 	return 0;
 }
 
-static void sim_close(struct qdl_device *qdl __unused) {}
+static void sim_close(struct qdl_device *qdl __maybe_unused) {}
 
 /*
  * sim_read() - serve the next queued XML response or raw-out data
@@ -515,7 +515,7 @@ static void sim_close(struct qdl_device *qdl __unused) {}
  * Returns -EIO after a power/reset command to let the caller drain quickly.
  */
 static int sim_read(struct qdl_device *qdl, void *buf, size_t len,
-		    unsigned int timeout __unused)
+		    unsigned int timeout __maybe_unused)
 {
 	struct qdl_device_sim *qdl_sim = container_of(qdl, struct qdl_device_sim, base);
 	struct sim_response *resp;
@@ -607,7 +607,7 @@ static int sim_read(struct qdl_device *qdl, void *buf, size_t len,
  * is answered with a NAK, failing the run like a real device would.
  */
 static int sim_write(struct qdl_device *qdl, const void *buf, size_t len,
-		     unsigned int timeout __unused)
+		     unsigned int timeout __maybe_unused)
 {
 	struct qdl_device_sim *qdl_sim = container_of(qdl, struct qdl_device_sim, base);
 	unsigned int num_sectors, sector_size;
@@ -766,8 +766,8 @@ out:
 	return len;
 }
 
-static void sim_set_out_chunk_size(struct qdl_device *qdl __unused,
-				   long size __unused)
+static void sim_set_out_chunk_size(struct qdl_device *qdl __maybe_unused,
+				   long size __maybe_unused)
 {}
 
 struct qdl_device *sim_init(void)

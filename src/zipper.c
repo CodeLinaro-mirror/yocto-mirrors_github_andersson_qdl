@@ -192,7 +192,7 @@ static int zipper_add_file(zip_t *zip, const char *name, const char *path)
 	return 0;
 }
 
-static void zipper_close_progress_cb(zip_t *archive __unused,
+static void zipper_close_progress_cb(zip_t *archive __maybe_unused,
 				     double progress,
 				     void *userdata)
 {
