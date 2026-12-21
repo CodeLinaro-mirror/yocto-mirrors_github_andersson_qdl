@@ -522,8 +522,8 @@ static void qud_close(struct qdl_device *qdl)
 	}
 }
 
-static void qud_set_out_chunk_size(struct qdl_device *qdl __unused,
-				   long size __unused)
+static void qud_set_out_chunk_size(struct qdl_device *qdl __maybe_unused,
+				   long size __maybe_unused)
 {
 	/* The kernel-mode driver handles bulk-transfer chunking. */
 }

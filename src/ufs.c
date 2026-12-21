@@ -56,7 +56,8 @@ bool ufs_need_provisioning(const struct ufs_provisioning *ufs)
 	return !!ufs->epilogue;
 }
 
-static struct ufs_common *ufs_parse_common_params(xmlNode *node, bool finalize_provisioning __unused)
+static struct ufs_common *ufs_parse_common_params(xmlNode *node,
+						  bool finalize_provisioning __maybe_unused)
 {
 	struct ufs_common *result;
 	int errors;

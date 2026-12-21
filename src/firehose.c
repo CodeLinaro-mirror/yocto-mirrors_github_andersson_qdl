@@ -155,7 +155,7 @@ static xmlNode *firehose_response_parse(const void *buf, size_t len, int *error)
 	return node;
 }
 
-static int firehose_generic_parser(xmlNode *node, void *data __unused, bool *rawmode)
+static int firehose_generic_parser(xmlNode *node, void *data __maybe_unused, bool *rawmode)
 {
 	xmlChar *value;
 	int ret = -EINVAL;
@@ -486,7 +486,7 @@ static int firehose_write(struct qdl_device *qdl, xmlDoc *doc)
  * Return: max size supported by the remote, or negative errno on failure
  */
 static int firehose_configure_response_parser(xmlNode *node, void *data,
-					      bool *rawmode __unused)
+					      bool *rawmode __maybe_unused)
 {
 	xmlChar *payload;
 	xmlChar *value;
@@ -2245,7 +2245,7 @@ static bool firehose_storage_info_scan(const char *s, size_t len,
  * a JSON blob inside a <log> value. Pick out the block size and block count.
  */
 static int firehose_getstorageinfo_parser(xmlNode *node, void *data,
-					  bool *rawmode __unused)
+					  bool *rawmode __maybe_unused)
 {
 	struct firehose_getsize_args *args = data;
 	struct json_value *info;

@@ -36,7 +36,7 @@
 	(_x + _a - 1) & ~(_a - 1);	\
 })
 
-#define __unused __attribute__((__unused__))
+#define __maybe_unused __attribute__((__unused__))
 
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 #define ALIGN_UP(p, size) ({						\
@@ -162,7 +162,7 @@ int qud_probe_present(void);
  */
 #define QUALCOMM_VID 0x05c6
 
-static inline bool qdl_is_edl_device(unsigned int vid, unsigned int pid __unused)
+static inline bool qdl_is_edl_device(unsigned int vid, unsigned int pid __maybe_unused)
 {
 	return vid == QUALCOMM_VID;
 }
